@@ -35,43 +35,48 @@ main {
   color: #fff;
 }
 
+/* GUIDE TITLE */
+
 .guide-row {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  margin-top: 12px;
   flex-wrap: nowrap;
-}
-
-.mini-label {
-  font-family: "Arial Black", "Trebuchet MS", sans-serif;
-  font-size: 27px;
-  font-weight: 900;
-  letter-spacing: -1.5px;
-  color: #3976b9;
-  line-height: 1;
   white-space: nowrap;
+  gap: 12px;
+  margin-top: 12px;
+  width: 100%;
 }
 
-.subtitle {
-  font-size: 16px;
-  letter-spacing: 5px;
-  color: #c4c4c4;
-  margin: 0;
-  line-height: 1;
-  white-space: nowrap;
-}
-
+.mini-label,
 .shiny-label {
   font-family: "Arial Black", "Trebuchet MS", sans-serif;
   font-size: 27px;
   font-weight: 900;
   letter-spacing: -1.5px;
-  color: #e8c96a;
   line-height: 1;
-  margin: 0;
   white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.mini-label {
+  color: #3976b9;
+}
+
+.shiny-label {
+  color: #e8c96a;
+}
+
+.subtitle {
+  display: inline-block;
+  font-size: 16px;
+  letter-spacing: 5px;
+  color: #c4c4c4;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .collection-title {
@@ -282,6 +287,8 @@ main {
   font-size: 14px;
 }
 
+/* MOBILE */
+
 @media(max-width: 480px) {
   main {
     padding: 65px 18px;
@@ -291,18 +298,18 @@ main {
     font-size: 25px;
   }
 
+  .guide-row {
+    gap: 7px;
+  }
+
   .mini-label,
   .shiny-label {
     font-size: 24px;
   }
 
-  .guide-row {
-    gap: 9px;
-  }
-
   .subtitle {
-    font-size: 14px;
-    letter-spacing: 3px;
+    font-size: 12px;
+    letter-spacing: 2px;
   }
 
   .collection-title {
@@ -326,60 +333,11 @@ main {
 
 <h1 class="brand">HOPELESS STICKER</h1>
 
-.guide-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 12px;
-  white-space: nowrap;
-  flex-wrap: nowrap;
-}
-
-.mini-label,
-.shiny-label {
-  font-family: "Arial Black", "Trebuchet MS", sans-serif;
-  font-size: 27px;
-  font-weight: 900;
-  letter-spacing: -1.5px;
-  line-height: 1;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.mini-label {
-  color: #3976b9;
-}
-
-.shiny-label {
-  color: #e8c96a;
-}
-
-.subtitle {
-  font-size: 16px;
-  letter-spacing: 5px;
-  color: #c4c4c4;
-  margin: 0;
-  line-height: 1;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-@media(max-width: 480px) {
-  .guide-row {
-    gap: 7px;
-  }
-
-  .mini-label,
-  .shiny-label {
-    font-size: 24px;
-  }
-
-  .subtitle {
-    font-size: 12px;
-    letter-spacing: 2px;
-  }
-}
+<div class="guide-row">
+  <span class="mini-label">MINI</span>
+  <span class="subtitle">STICKER GUIDE</span>
+  <span class="shiny-label">SHINY</span>
+</div>
 
 <h2 class="collection-title">KANTO</h2>
 
