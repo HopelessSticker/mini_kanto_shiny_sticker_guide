@@ -326,11 +326,60 @@ main {
 
 <h1 class="brand">HOPELESS STICKER</h1>
 
-<div class="guide-row">
-  <span class="mini-label">MINI</span>
-  <p class="subtitle">STICKER GUIDE</p>
-  <span class="shiny-label">SHINY</span>
-</div>
+.guide-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+  white-space: nowrap;
+  flex-wrap: nowrap;
+}
+
+.mini-label,
+.shiny-label {
+  font-family: "Arial Black", "Trebuchet MS", sans-serif;
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.mini-label {
+  color: #3976b9;
+}
+
+.shiny-label {
+  color: #e8c96a;
+}
+
+.subtitle {
+  font-size: 16px;
+  letter-spacing: 5px;
+  color: #c4c4c4;
+  margin: 0;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media(max-width: 480px) {
+  .guide-row {
+    gap: 7px;
+  }
+
+  .mini-label,
+  .shiny-label {
+    font-size: 24px;
+  }
+
+  .subtitle {
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+}
 
 <h2 class="collection-title">KANTO</h2>
 
