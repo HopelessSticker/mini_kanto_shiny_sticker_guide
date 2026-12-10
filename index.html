@@ -1,1 +1,750 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hopeless Sticker | MINI Kanto Sticker Guide SHINY</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #202124;
+  color: #f5f5f5;
+  font-family: Arial, sans-serif;
+}
+
+main {
+  width: 100%;
+  max-width: 650px;
+  margin: auto;
+  padding: 75px 22px;
+  text-align: center;
+}
+
+.brand {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin: 0;
+  color: #fff;
+}
+
+.guide-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.mini-label {
+  font-family: "Arial Black", "Trebuchet MS", sans-serif;
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  color: #3976b9;
+  line-height: 1;
+}
+
+.subtitle {
+  font-size: 16px;
+  letter-spacing: 5px;
+  color: #c4c4c4;
+  margin: 0;
+  line-height: 1;
+}
+
+.shiny-label {
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #e8c96a;
+  margin: 10px 0 0;
+}
+
+.collection-title {
+  font-size: 32px;
+  font-weight: 300;
+  letter-spacing: 7px;
+  margin: 16px 0 45px;
+  color: #f5f5f5;
+}
+
+.instruction {
+  font-size: 15px;
+  margin-bottom: 18px;
+  color: #ddd;
+}
+
+.search-area {
+  position: relative;
+  width: 100%;
+}
+
+.search-box {
+  display: flex;
+  border: 1px solid #494949;
+  border-radius: 30px;
+  overflow: hidden;
+  background: #2c2d30;
+  box-shadow: 0 3px 12px #00000030;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  padding: 17px 20px;
+  font-size: 16px;
+  background: transparent;
+  color: #fff;
+}
+
+.search-box input::placeholder {
+  color: #999;
+}
+
+.search-box button {
+  border: none;
+  background: #f1f1f1;
+  color: #222;
+  padding: 0 24px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.search-box button:hover {
+  background: #ddd;
+}
+
+.suggestions {
+  display: none;
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 0;
+  width: 100%;
+  background: #2b2c2f;
+  border: 1px solid #494949;
+  border-radius: 15px;
+  box-shadow: 0 5px 18px #00000040;
+  text-align: left;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.suggestion {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 68px;
+  padding: 9px 15px;
+  border: none;
+  background: #2b2c2f;
+  color: #f5f5f5;
+  text-align: left;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.suggestion:hover {
+  background: #3a3b3e;
+}
+
+.suggestion-image {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #777;
+  background: #f5f5f5;
+  overflow: hidden;
+}
+
+.suggestion-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.suggestion-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.suggestion small {
+  color: #aaa;
+  float: none;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+#result {
+  margin-top: 35px;
+}
+
+.pokemon-card {
+  width: 100%;
+  max-width: 350px;
+  margin: auto;
+  padding: 25px;
+  background: #2b2c2f;
+  border: 1px solid #414246;
+  border-radius: 18px;
+}
+
+.image-placeholder {
+  width: 180px;
+  height: 180px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #36373a;
+  border-radius: 12px;
+  color: #aaa;
+  font-size: 13px;
+}
+
+.pokemon-card img {
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+}
+
+.pokemon-card h2 {
+  margin: 12px 0 5px;
+  color: #fff;
+}
+
+.number {
+  color: #aaa;
+  font-size: 14px;
+}
+
+.measurement-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: start;
+  gap: 5px;
+  margin-top: 22px;
+}
+
+.measurement-value {
+  color: #239b65;
+  font-size: 25px;
+  font-weight: bold;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.measurement-label {
+  color: #f5f5f5;
+  font-size: 12px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.measurement-times {
+  color: #239b65;
+  font-size: 25px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.measure-labels {
+  display: flex;
+  justify-content: center;
+  gap: 45px;
+  margin-top: 5px;
+  color: #aaa;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.message {
+  color: #aaa;
+  font-size: 14px;
+}
+
+@media(max-width: 480px) {
+  main {
+    padding: 65px 18px;
+  }
+
+  .brand {
+    font-size: 25px;
+  }
+
+  .mini-label {
+    font-size: 24px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    letter-spacing: 4px;
+  }
+
+  .shiny-label {
+    font-size: 13px;
+  }
+
+  .collection-title {
+    font-size: 29px;
+  }
+
+  .search-box input {
+    font-size: 14px;
+    padding: 15px;
+  }
+
+  .search-box button {
+    padding: 0 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<h1 class="brand">HOPELESS STICKER</h1>
+
+<div class="guide-row">
+  <span class="mini-label">MINI</span>
+  <p class="subtitle">STICKER GUIDE</p>
+</div>
+
+<p class="shiny-label">SHINY</p>
+
+<h2 class="collection-title">KANTO</h2>
+
+<p class="instruction">
+Search your Kanto Pokémon by name or Pokédex number.
+</p>
+
+<div class="search-area">
+
+  <form class="search-box" id="searchForm">
+    <input
+      type="search"
+      id="searchInput"
+      placeholder="Search Pokémon..."
+      autocomplete="off"
+    >
+    <button type="submit">Search</button>
+  </form>
+
+  <div class="suggestions" id="suggestions"></div>
+
+</div>
+
+<div id="result">
+  <p class="message">Enter a Pokémon name or number to begin.</p>
+</div>
+
+</main>
+
+<script>
+let pokemonList = [];
+
+const input = document.getElementById("searchInput");
+const suggestions = document.getElementById("suggestions");
+const result = document.getElementById("result");
+
+// CONFIGURACIÓN DE PRE CARGA
+const MAX_CONCURRENT = 10;
+const DOWNLOAD_INTERVAL = 50;
+
+// Control de imágenes
+const imageCache = new Map();
+const imageQueue = [];
+const queuedImages = new Set();
+const activeImages = new Set();
+
+let activeDownloads = 0;
+let queueTimer = null;
+let lastDownloadStart = 0;
+
+// Agrega una imagen a la cola de descarga.
+function enqueueImage(url, priority = false) {
+  if (!url) return;
+
+  if (imageCache.has(url) || activeImages.has(url)) {
+    return;
+  }
+
+  if (queuedImages.has(url)) {
+    if (priority) {
+      const index = imageQueue.indexOf(url);
+
+      if (index > -1) {
+        imageQueue.splice(index, 1);
+        imageQueue.unshift(url);
+      }
+    }
+
+    return;
+  }
+
+  queuedImages.add(url);
+
+  if (priority) {
+    imageQueue.unshift(url);
+  } else {
+    imageQueue.push(url);
+  }
+
+  processImageQueue();
+}
+
+// Prioriza las imágenes de los resultados de búsqueda.
+function prioritizePokemonImages(list) {
+  list.slice(0, 5).forEach(pokemon => {
+    if (pokemon.image) {
+      enqueueImage(pokemon.image, true);
+    }
+  });
+}
+
+// Inicia las descargas respetando el límite y el intervalo.
+function processImageQueue() {
+  if (queueTimer !== null) return;
+
+  if (activeDownloads >= MAX_CONCURRENT) return;
+
+  if (!imageQueue.length) return;
+
+  const elapsed = Date.now() - lastDownloadStart;
+  const delay = Math.max(0, DOWNLOAD_INTERVAL - elapsed);
+
+  queueTimer = setTimeout(() => {
+    queueTimer = null;
+
+    if (activeDownloads >= MAX_CONCURRENT) return;
+    if (!imageQueue.length) return;
+
+    const url = imageQueue.shift();
+    queuedImages.delete(url);
+
+    if (imageCache.has(url) || activeImages.has(url)) {
+      processImageQueue();
+      return;
+    }
+
+    startImageDownload(url);
+    processImageQueue();
+
+  }, delay);
+}
+
+// Descarga y decodifica una imagen.
+function startImageDownload(url) {
+  const image = new Image();
+
+  activeDownloads++;
+  activeImages.add(url);
+  lastDownloadStart = Date.now();
+
+  imageCache.set(url, image);
+
+  function finishDownload() {
+    activeDownloads--;
+    activeImages.delete(url);
+
+    processImageQueue();
+  }
+
+  image.onload = async () => {
+    try {
+      if (image.decode) {
+        await image.decode();
+      }
+    } catch (error) {
+      // La imagen puede estar disponible aunque decode falle.
+    }
+
+    finishDownload();
+  };
+
+  image.onerror = () => {
+    imageCache.delete(url);
+    finishDownload();
+  };
+
+  image.src = url;
+
+  // Atiende imágenes que ya estaban en la caché del navegador.
+  if (image.complete) {
+    if (image.naturalWidth > 0) {
+      Promise.resolve(
+        image.decode ? image.decode().catch(() => {}) : null
+      ).then(finishDownload);
+    } else {
+      finishDownload();
+    }
+  }
+}
+
+// Precarga progresivamente todo el catálogo.
+function preloadPokemonImages(list) {
+  list.forEach(pokemon => {
+    if (pokemon.image) {
+      enqueueImage(pokemon.image);
+    }
+  });
+}
+
+function normalizeNumber(value) {
+  return value.replace(/^0+/, "") || "0";
+}
+
+function normalizeText(value) {
+  return String(value)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function findMatches(query) {
+  const text = query.trim().toLowerCase();
+
+  if (!text) return [];
+
+  if (/^\d+$/.test(text)) {
+    const number = normalizeNumber(text);
+
+    const exact = pokemonList.filter(pokemon =>
+      normalizeNumber(String(pokemon.number)) === number
+    );
+
+    if (exact.length) return exact;
+
+    return pokemonList.filter(pokemon =>
+      normalizeNumber(String(pokemon.number)).startsWith(number)
+    );
+  }
+
+  return pokemonList.filter(pokemon =>
+    normalizeText(pokemon.name).includes(normalizeText(text)) ||
+    (pokemon.aliases || []).some(alias =>
+      normalizeText(alias).includes(normalizeText(text))
+    )
+  );
+}
+
+function showSuggestions(matches) {
+  suggestions.innerHTML = "";
+
+  if (!matches.length) {
+    suggestions.style.display = "none";
+    return;
+  }
+
+  const sortedMatches = [...matches].sort(
+    (a, b) => Number(a.number) - Number(b.number)
+  );
+
+  const visibleMatches = sortedMatches.slice(0, 5);
+
+  // Da prioridad a las imágenes visibles.
+  prioritizePokemonImages(visibleMatches);
+
+  visibleMatches.forEach(pokemon => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "suggestion";
+
+    button.innerHTML = `
+      <span class="suggestion-image">
+        ${pokemon.image
+          ? `<img src="${escapeHTML(pokemon.image)}" alt="">`
+          : ""}
+      </span>
+
+      <span class="suggestion-name">
+        ${escapeHTML(pokemon.name)}
+      </span>
+
+      <small>#${escapeHTML(pokemon.number)}</small>
+    `;
+
+    button.addEventListener("click", () => {
+      input.value = pokemon.name;
+      suggestions.style.display = "none";
+      showPokemon(pokemon);
+    });
+
+    suggestions.appendChild(button);
+  });
+
+  suggestions.style.display = "block";
+}
+
+function showPokemon(pokemon) {
+  const width = pokemon.normal?.width;
+  const height = pokemon.normal?.height;
+
+  const hasWidth = width !== null && width !== undefined && width !== "";
+  const hasHeight = height !== null && height !== undefined && height !== "";
+
+  let imageHTML = `
+    <div class="image-placeholder">
+      Image not added yet
+    </div>
+  `;
+
+  if (pokemon.image) {
+    const imagePath = escapeHTML(pokemon.image);
+
+    imageHTML = `
+      <img
+        src="${imagePath}"
+        alt="${escapeHTML(pokemon.name)}"
+        onerror="this.outerHTML='<div class=&quot;image-placeholder&quot;>Image not added yet</div>'"
+      >
+    `;
+
+    // Prioriza también la imagen del Pokémon seleccionado.
+    enqueueImage(pokemon.image, true);
+  }
+
+  let dimensionsHTML = `
+    <p class="message">Measurements not added yet.</p>
+  `;
+
+  if (hasWidth || hasHeight) {
+    dimensionsHTML = `
+      <div class="measurement-grid">
+
+        <div>
+          <div class="measurement-value">
+            ${hasWidth ? escapeHTML(width) + " cm" : "—"}
+          </div>
+          <div class="measurement-label">WIDTH</div>
+        </div>
+
+        <div class="measurement-times">×</div>
+
+        <div>
+          <div class="measurement-value">
+            ${hasHeight ? escapeHTML(height) + " cm" : "—"}
+          </div>
+          <div class="measurement-label">HEIGHT</div>
+        </div>
+
+      </div>
+    `;
+  }
+
+  result.innerHTML = `
+    <div class="pokemon-card">
+
+      ${imageHTML}
+
+      <h2>${escapeHTML(pokemon.name)}</h2>
+
+      <p class="number">
+        #${escapeHTML(pokemon.number)}
+      </p>
+
+      ${dimensionsHTML}
+
+    </div>
+  `;
+
+  const cachedImage = imageCache.get(pokemon.image);
+
+  if (
+    pokemon.image &&
+    cachedImage &&
+    cachedImage.complete &&
+    cachedImage.naturalWidth > 0
+  ) {
+    const displayedImage = result.querySelector(".pokemon-card img");
+
+    if (displayedImage) {
+      displayedImage.src = cachedImage.src;
+    }
+  }
+}
+
+input.addEventListener("input", () => {
+  const matches = findMatches(input.value);
+
+  showSuggestions(matches);
+
+  result.innerHTML = "";
+});
+
+document.getElementById("searchForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const matches = findMatches(input.value);
+
+  suggestions.style.display = "none";
+
+  if (!matches.length) {
+    result.innerHTML =
+      '<p class="message">No Pokémon found.</p>';
+    return;
+  }
+
+  if (matches.length === 1) {
+    showPokemon(matches[0]);
+    return;
+  }
+
+  showSuggestions(matches);
+});
+
+document.addEventListener("click", event => {
+  if (!event.target.closest(".search-area")) {
+    suggestions.style.display = "none";
+  }
+});
+
+// Carga el catálogo y comienza la precarga.
+fetch("pokemon.json")
+  .then(response => {
+    if (!response.ok) {
+      throw new Error("Catalog not found");
+    }
+
+    return response.json();
+  })
+  .then(data => {
+    pokemonList = data;
+
+    preloadPokemonImages(pokemonList);
+  })
+  .catch(error => {
+    console.error("Could not load Pokémon catalog:", error);
+
+    result.innerHTML =
+      '<p class="message">Could not load the Pokémon catalog.</p>';
+  });
+</script>
+
+</body>
+</html>
