@@ -41,6 +41,7 @@ main {
   justify-content: center;
   gap: 14px;
   margin-top: 12px;
+  flex-wrap: nowrap;
 }
 
 .mini-label {
@@ -50,6 +51,7 @@ main {
   letter-spacing: -1.5px;
   color: #3976b9;
   line-height: 1;
+  white-space: nowrap;
 }
 
 .subtitle {
@@ -58,14 +60,18 @@ main {
   color: #c4c4c4;
   margin: 0;
   line-height: 1;
+  white-space: nowrap;
 }
 
 .shiny-label {
-  font-size: 14px;
-  font-weight: bold;
-  letter-spacing: 2px;
+  font-family: "Arial Black", "Trebuchet MS", sans-serif;
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: -1.5px;
   color: #e8c96a;
-  margin: 10px 0 0;
+  line-height: 1;
+  margin: 0;
+  white-space: nowrap;
 }
 
 .collection-title {
@@ -166,7 +172,7 @@ main {
   align-items: center;
   justify-content: center;
   border: 1px solid #777;
-  background: #f5f5f5;
+  background: white;
   overflow: hidden;
 }
 
@@ -285,17 +291,18 @@ main {
     font-size: 25px;
   }
 
-  .mini-label {
+  .mini-label,
+  .shiny-label {
     font-size: 24px;
+  }
+
+  .guide-row {
+    gap: 9px;
   }
 
   .subtitle {
     font-size: 14px;
-    letter-spacing: 4px;
-  }
-
-  .shiny-label {
-    font-size: 13px;
+    letter-spacing: 3px;
   }
 
   .collection-title {
@@ -322,9 +329,8 @@ main {
 <div class="guide-row">
   <span class="mini-label">MINI</span>
   <p class="subtitle">STICKER GUIDE</p>
+  <span class="shiny-label">SHINY</span>
 </div>
-
-<p class="shiny-label">SHINY</p>
 
 <h2 class="collection-title">KANTO</h2>
 
@@ -361,7 +367,7 @@ const input = document.getElementById("searchInput");
 const suggestions = document.getElementById("suggestions");
 const result = document.getElementById("result");
 
-// CONFIGURACIÓN DE PRE CARGA
+// CONFIGURACIÓN DE PRECARGA
 const MAX_CONCURRENT = 10;
 const DOWNLOAD_INTERVAL = 50;
 
